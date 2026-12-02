@@ -45,8 +45,11 @@ This project aims to gain hands-on experience with:
 
 ### Specifications
 
-- CPU: Used HP PRODESK 400 G4 i5-8500T @ 2.1GHz
-- RAM: 16 GB 
-- Storage: 1TB SATA M.2 SSD
-- Ethernet Ports: 1 built in + USB to Ethernet Adaptor
-- Wi-Fi Adapter: USB Wifi Adapter (Will need to research compatibility with OpenWRT)
+| Component | Specification |
+|-----------|---------------|
+| Model | HP ProDesk 400 G4 Mini |
+| CPU | Intel Core i5-8500T @ 2.1GHz |
+|Storage | 1TB SATA M.2 SSD |
+| RAM | 16 GB DDR4 |
+| Storage | 1 TB NVMe SSD |
+| Ethernet Ports | 1 built in + USB to Ethernet Adaptor |
