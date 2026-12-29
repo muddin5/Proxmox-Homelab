@@ -16,4 +16,6 @@ This project is where I turn textbook ideas into hands-on practice. Here is what
 ## A real problem I worked through
 The VPN connected and some lab services loaded, but the Proxmox admin page would not. My first outside test also failed until I added DuckDNS to handle my changing public IP. The bigger clue was that the VPN network inside OPNsense is separate from the home-network side where the Proxmox dashboard lives. I restored access with a wider firewall rule, then wrote down how to tighten it later. [Read the full case study](incidents/vpn-proxmox-access.md).
 
+I also worked through a reverse-proxy case where Caddy reached Home Assistant but the application rejected the request until its trusted-proxy setting matched the address it actually saw. [Read the Home Assistant case study](incidents/home-assistant-reverse-proxy.md).
+
 My current roadmap and career focus are in the [main README](../README.md#what-im-working-on-next).

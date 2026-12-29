@@ -58,7 +58,7 @@ The [architecture page](docs/architecture.md) shows how these parts fit together
 - **Network security:** creating a separate lab network, controlling traffic with firewall rules, and using DNS filtering.
 - **Linux and self-hosting:** working with a Linux server, containers, and web-based management tools.
 - **Secure web access:** setting up a single front door for internal services and understanding how browser trust and certificates work.
-- **Troubleshooting with evidence:** using logs and step-by-step tests to find the cause of a problem instead of guessing. See the [VPN case study](docs/incidents/vpn-proxmox-access.md).
+- **Troubleshooting with evidence:** using logs and step-by-step tests to find the cause of a problem instead of guessing. See the [VPN case study](docs/incidents/vpn-proxmox-access.md) and the [Home Assistant reverse proxy case study](docs/incidents/home-assistant-reverse-proxy.md).
 
 For a fuller breakdown, see [Skills this lab has taught me](docs/skills.md).
 
@@ -74,6 +74,7 @@ For a fuller breakdown, see [Skills this lab has taught me](docs/skills.md).
 | [docs/architecture.md](docs/architecture.md) | A closer look at each part of the lab and why I built it that way. |
 | [docs/operations.md](docs/operations.md) | How I check and look after the lab, and how I troubleshoot. |
 | [docs/incidents/vpn-proxmox-access.md](docs/incidents/vpn-proxmox-access.md) | A real problem I solved: the VPN connected, but one admin page would not load. |
+| [docs/incidents/home-assistant-reverse-proxy.md](docs/incidents/home-assistant-reverse-proxy.md) | A real problem I solved: the reverse proxy reached Home Assistant, but Home Assistant refused the request. |
 | [docs/backup-and-recovery.md](docs/backup-and-recovery.md) | My plan for protecting the lab and testing restores. |
 | [docs/skills.md](docs/skills.md) | The skills this project has taught me and where I use them. |
 

@@ -1,0 +1,50 @@
+#!/bin/bash
+set -euo pipefail
+
+CADDYFILE="/etc/caddy/Caddyfile"
+BACKUP="${CADDYFILE}.bak.$(date +%Y%m%d-%H%M%S)"
+EDITOR="${EDITOR:-nano}"
+DOMAIN="${DOMAIN:-home.arpa}"
+
+if [[ $EUID -ne 0 ]]; then
+  echo "Run this as root inside the Caddy LXC." >&2
+  exit 1
+fi
+
+if [[ ! -f "$CADDYFILE" ]]; then
+  echo "Caddyfile not found: $CADDYFILE" >&2
+  exit 1
+fi
+
+if ! command -v "$EDITOR" >/dev/null 2>&1; then
+  echo "Editor not found: $EDITOR" >&2
+  echo "Set EDITOR to an installed editor, for example: EDITOR=vim ./edit-caddy" >&2
+  exit 1
+fi
+
+cp -a "$CADDYFILE" "$BACKUP"
+echo "Backup saved: $BACKUP"
+echo "Opening $CADDYFILE ..."
+
+"$EDITOR" "$CADDYFILE"
+
+caddy fmt --overwrite "$CADDYFILE"
+
+if ! DOMAIN="$DOMAIN" caddy validate --config "$CADDYFILE"; then
+  echo >&2
+  echo "Validation failed. Caddy was NOT reloaded." >&2
+  echo "Fix the Caddyfile and run this script again, or restore the backup:" >&2
+  echo "  cp \"$BACKUP\" \"$CADDYFILE\"" >&2
+  exit 1
+fi
+
+systemctl reload caddy
+
+sleep 1
+if systemctl is-active --quiet caddy; then
+  echo "Caddy reloaded and active."
+else
+  echo "Caddy is not active after reload. Check logs:" >&2
+  echo "  journalctl -u caddy -n 50 --no-pager" >&2
+  exit 1
+fi

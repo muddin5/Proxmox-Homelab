@@ -37,4 +37,4 @@ When something breaks, I work from the bottom up:
 
 ## Testing in layers
 
-Each layer can fail on its own: the tunnel, the device's route, the firewall rule, and the service itself. Fixing one does not prove the others are fine. [Read how that worked in the VPN case study](incidents/vpn-proxmox-access.md).
+Each layer can fail on its own: the tunnel, the device's route, the firewall rule, and the service itself. Fixing one does not prove the others are fine. [Read how that worked in the VPN case study](incidents/vpn-proxmox-access.md), and how name resolution, TLS, NAT and application trust each played a part in the [Home Assistant reverse proxy case study](incidents/home-assistant-reverse-proxy.md).
