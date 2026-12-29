@@ -1,0 +1,34 @@
+# Secrets and private configuration — never commit these
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.ovpn
+secrets/
+private/
+credentials/
+
+# Raw exports, logs, and local evidence
+*.log
+sources/
+exports/
+local-evidence/
+
+# Backups and snapshots
+*.bak
+*.backup
+backups/
+
+# Raw photo originals that may contain location metadata
+*.HEIC
+*.heic
+
+# Operating system and editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
