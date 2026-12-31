@@ -10,6 +10,7 @@ This project is where I turn textbook ideas into hands-on practice. Here is what
 | **Web services and HTTPS** | Set up a reverse proxy that gives internal services one clean web address with trusted HTTPS. | Understanding web entry points, certificates, and browser trust is valuable for self-hosting and security work. |
 | **DNS filtering** | Used AdGuard Home as part of the lab network to filter domain lookups. | DNS is a core network service, and filtering it is a practical security control. |
 | **Troubleshooting** | Used logs, simple network tests, and careful elimination to find the cause of a real problem. | Employers need people who can find the cause of a failure instead of making random changes. |
+| **AI-assisted operations** | Used an AI coding agent to prepare and run an SSH deployment with preflight checks, backups, validation and manual password entry. | Shows how to use automation and AI tools with clear guardrails and human approval. |
 | **Documentation and communication** | Wrote the architecture, operating habits, and incident story in plain language. | Clear writing makes work easy to review, hand over, and improve. |
 | **Planning for failure** | Identified backups and restore testing as the lab's biggest missing piece and planned how to fix it. | Shows I think beyond getting a service running and care about reliability. |
 
