@@ -37,7 +37,7 @@ The [architecture page](docs/architecture.md) shows how these parts fit together
 | **Server platform — Proxmox** | Turns one mini PC into several separate virtual computers. | How virtualization works and why keeping systems separate matters. |
 | **Lab network and firewall — OPNsense** | My own router and firewall. It separates lab traffic from the family network and decides what is allowed to connect. | Network security, traffic rules, and safe separation. |
 | **DNS filtering — AdGuard Home** | Filters ads and unwanted domains for the lab network. | How DNS resolution and filtering work. |
-| **App server — Debian, Docker, and Portainer** | A Debian Server VM that runs self-hosted apps in Docker containers, including Firefly III and Mealie, managed through a simple web dashboard. | Linux basics, containers, persistent app data, and running my own services. |
+| **App server — Debian, Docker, and Portainer** | A Debian Server VM that runs self-hosted apps in Docker containers, including Sure and Mealie, managed through a simple web dashboard. | Linux basics, containers, persistent app data, and running my own services. |
 | **Web front door — Caddy** | Gives internal services easy web addresses with trusted HTTPS (the padlock in the browser). | How secure web access, certificates, and reverse proxies work. |
 | **Remote access — WireGuard VPN** | Creates an encrypted tunnel so I can reach the lab when I am away from home. | Secure remote access, dynamic DNS, and why a firewall still decides what I can reach. |
 | **Smart home — Home Assistant** | Runs home automation, including a smart thermostat. | Connecting systems together and running home automation. |
@@ -76,7 +76,7 @@ For a fuller breakdown, see [Skills this lab has taught me](docs/skills.md).
 | [docs/operations.md](docs/operations.md) | How I check and look after the lab, and how I troubleshoot. |
 | [docs/incidents/vpn-proxmox-access.md](docs/incidents/vpn-proxmox-access.md) | A real problem I solved: the VPN connected, but one admin page would not load. |
 | [docs/incidents/home-assistant-reverse-proxy.md](docs/incidents/home-assistant-reverse-proxy.md) | A real problem I solved: the reverse proxy reached Home Assistant, but Home Assistant refused the request. |
-| [docs/ai-assisted-deployment.md](docs/ai-assisted-deployment.md) | How I used an AI agent to help deploy Firefly III and Mealie over SSH, with manual password entry, preflight checks, backups and validation. |
+| [docs/ai-assisted-deployment.md](docs/ai-assisted-deployment.md) | How I used an AI agent to help deploy Sure and Mealie over SSH, with manual password entry, preflight checks, backups and validation. |
 | [docs/backup-and-recovery.md](docs/backup-and-recovery.md) | My plan for protecting the lab and testing restores. |
 | [docs/skills.md](docs/skills.md) | The skills this project has taught me and where I use them. |
 

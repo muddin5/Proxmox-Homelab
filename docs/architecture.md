@@ -20,7 +20,7 @@ HP ProDesk Mini running Proxmox
         │   ├── Docker applications
         │   ├── Portainer
         │   ├── Mealie
-        │   └── Firefly III
+        │   └── Sure
         │
         ├── Caddy LXC
         │   ├── Reverse proxy
@@ -45,7 +45,7 @@ Role of the OPNsense VM includes:
 I built it this way so I could practice real network security without changing the family's main router. The tradeoff is that the firewall is another virtual machine on the same host, so an outage takes the whole lab network down with it. Same-host fallback is not real high availability.
 
 ### Debian, Docker, and Portainer: the app server
-A Debian Linux virtual machine runs Docker. Docker packages each service into its own container so apps stay separated and are easier to rebuild. Portainer gives me a web dashboard for viewing and managing those containers. Firefly III (personal budgeting, backed by a database) and Mealie (recipes) run there in their own containers with persistent storage, and Caddy provides each with an internal HTTPS address.
+A Debian Linux virtual machine runs Docker. Docker packages each service into its own container so apps stay separated and are easier to rebuild. Portainer gives me a web dashboard for viewing and managing those containers. Sure (personal budgeting, backed by a database) and Mealie (recipes) run there in their own containers with persistent storage, and Caddy provides each with an internal HTTPS address.
 
 Keeping apps on their own virtual machine separates them from the firewall and the web front door. The tradeoff is that everything still shares the same 16 GB of memory, so I have to be mindful of what runs at once.
 

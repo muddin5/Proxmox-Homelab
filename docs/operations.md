@@ -37,7 +37,7 @@ When something breaks, I work from the bottom up:
 
 ## Using an AI agent safely
 
-I have started using an AI coding agent for some changes, mainly to help prepare repeatable deployment steps and documentation. During a real deployment of Firefly III and Mealie, the agent opened a visible Terminal and ran SSH commands, while I typed the SSH and `sudo` passwords myself. It checked current state first, stopped on unexpected files or busy ports, backed up the Caddyfile, validated the configuration, and restored the backup if validation failed. I decide what gets changed and what gets pushed. [Read how that deployment was handled](ai-assisted-deployment.md).
+I have started using an AI coding agent for some changes, mainly to help prepare repeatable deployment steps and documentation. During a real deployment of Sure and Mealie, the agent opened a visible Terminal and ran SSH commands, while I typed the SSH and `sudo` passwords myself. It checked current state first, stopped on unexpected files or busy ports, backed up the Caddyfile, validated the configuration, and restored the backup if validation failed. I decide what gets changed and what gets pushed. [Read how that deployment was handled](ai-assisted-deployment.md).
 
 ## Testing in layers
 

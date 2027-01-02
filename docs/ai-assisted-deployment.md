@@ -1,6 +1,6 @@
 # How I used an AI agent for an SSH deployment
 
-I used an AI coding agent (OpenCode) as an assistant for a real change in my homelab: deploying **Firefly III** for personal budgeting and **Mealie** for recipes on the Debian Docker VM, then adding reverse-proxy entries in Caddy so both are reachable through internal HTTPS names. This page describes how the work was split between me and the agent, the guardrails we used, what I verified, and what is still left to do.
+I used an AI coding agent (OpenCode) as an assistant for a real change in my homelab: deploying **Sure** for personal budgeting and **Mealie** for recipes on the Debian Docker VM, then adding reverse-proxy entries in Caddy so both are reachable through internal HTTPS names. This page describes how the work was split between me and the agent, the guardrails we used, what I verified, and what is still left to do.
 
 ## What the agent did — and what I did
 
@@ -18,10 +18,10 @@ The first run completed the Debian Docker VM step but could not reach Caddy beca
 
 On the **Debian Docker VM**, the agent first checked Docker and Docker Compose, the running containers, and whether the target ports, directories and container names were already in use. It then created two stack directories:
 
-- **Firefly III with MariaDB**, using persistent volumes for uploads and the database, and a private `.env` file for the application key, database password and cron token. The secrets were generated on the host with OpenSSL and not printed to the terminal.
+- **Sure with PostgreSQL and Redis**, using persistent storage and a private `.env` file for the application secret and database password. The secrets were generated on the host and not printed to the terminal.
 - **Mealie** as a single container with a persistent data volume.
 
-Both applications were started with `docker compose up -d`. The agent checked the loopback endpoints and container health: Firefly III returned a redirect, Mealie returned HTTP 200, and the database and Firefly containers reported healthy.
+Both applications were started with `docker compose up -d`. The agent checked the loopback endpoints and container health: Sure's health endpoint and Mealie both returned HTTP 200, and the database, Redis and Sure containers reported healthy.
 
 On the **Caddy LXC**, the agent backed up the existing Caddyfile, added two internal HTTPS site blocks that proxy to the new host ports, formatted and validated the configuration, and reloaded Caddy only after validation passed. Local diagnostic requests through Caddy returned the expected responses, and DNS lookups against AdGuard resolved both internal names to the Caddy container. If validation had failed, the script would have restored the backup instead of reloading.
 
@@ -40,14 +40,14 @@ On the **Caddy LXC**, the agent backed up the existing Caddyfile, added two inte
 Both apps respond through Caddy in local diagnostic tests from the Caddy container, and AdGuard resolves their internal names. Still to verify or finish in a normal browser:
 
 - certificate trust without skipping verification and normal login
-- replacing Mealie's default admin credentials and creating the Firefly III admin account
-- backup and restore testing for both apps, especially a database-consistent dump for Firefly III
+- replacing Mealie's default admin credentials, creating the Sure admin account, and restricting onboarding
+- backup and restore testing for both apps, especially a database-consistent dump for Sure
 
 The Compose files currently use rolling image tags, so pinning specific versions is a later hardening step.
 
 ## Using AI for the Git/GitHub side too
 
-I also used the same kind of AI coding harness (OpenCode) to draft this documentation and prepare the repository changes. The working rule is the same: the agent can inspect the repository, propose and edit files, and run local Git commands when asked, but I review the diff and decide when to commit and push. GitHub authentication stays with me. The AI reduces typing and helps catch documentation mistakes; it does not replace my responsibility for what gets published. At the time of writing, these changes have been prepared locally and not pushed.
+I also used the same kind of AI coding harness (OpenCode) to draft this documentation and prepare the repository changes. The working rule is the same: the agent can inspect the repository, propose and edit files, and run local Git commands when asked, but I review the diff and decide when to commit and push. GitHub authentication stays with me. The AI reduces typing and helps catch documentation mistakes; it does not replace my responsibility for what gets published.
 
 ## What I learned
 
